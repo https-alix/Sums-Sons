@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Game rules (question ranges, floors, items, prices) live in `src/lib/game.ts` as pure functions, tested in `src/test/game.test.ts`; components in `src/components/game/` only render. Why: rules stay testable without a browser.
+- Item art is emoji drawn on a small canvas and hard-thresholded (`PixelEmoji`), the shopper is an SVG pixel grid; no image files. Why: keeps the pixel look consistent and adding an item is one line of data.

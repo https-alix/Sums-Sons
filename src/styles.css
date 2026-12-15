@@ -154,3 +154,106 @@
     color: var(--color-foreground);
   }
 }
+
+/* Sums & Sons: a dark green and gold department store at night. */
+@theme inline {
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-body: "VT323", ui-monospace, monospace;
+  --color-store-night: var(--store-night);
+}
+
+:root {
+  --radius: 0rem;
+  --background: oklch(0.2 0.045 160);
+  --foreground: oklch(0.95 0.03 90);
+  --card: oklch(0.26 0.05 160);
+  --card-foreground: oklch(0.95 0.03 90);
+  --primary: oklch(0.82 0.14 88);
+  --primary-foreground: oklch(0.2 0.045 160);
+  --muted: oklch(0.3 0.04 160);
+  --muted-foreground: oklch(0.78 0.04 120);
+  --accent: oklch(0.86 0.1 60);
+  --accent-foreground: oklch(0.2 0.045 160);
+  --border: oklch(0.82 0.14 88);
+  --ring: oklch(0.82 0.14 88);
+  --store-night: oklch(0.14 0.03 250);
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+@utility pixel-frame {
+  border: 4px solid var(--primary);
+  box-shadow: 6px 6px 0 0 oklch(0.1 0.03 160);
+}
+
+@utility pixel-button {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  padding: 0.9rem 1.2rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 4px 4px 0 0 oklch(0.1 0.03 160);
+  cursor: pointer;
+  &:hover {
+    background-color: var(--accent);
+  }
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+}
+
+@utility store-wallpaper {
+  background-image: repeating-linear-gradient(
+    90deg,
+    oklch(0 0 0 / 0.07) 0 8px,
+    transparent 8px 32px
+  );
+}
+
+@utility item-bob {
+  animation: item-bob 0.9s steps(2) infinite;
+}
+
+@utility item-collect {
+  animation: item-collect 0.9s steps(6) forwards;
+}
+
+@utility shopper-step {
+  animation: shopper-step 0.3s steps(3);
+}
+
+@keyframes item-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes item-collect {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -36px);
+    opacity: 0;
+  }
+}
+
+@keyframes shopper-step {
+  33% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  66% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-bob,
+  .shopper-step {
+    animation: none;
+  }
+}
