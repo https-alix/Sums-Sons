@@ -155,28 +155,40 @@
   }
 }
 
-/* Sums & Sons: a dark green and gold department store at night. */
+/* Sums & Sons: a light ivory, green and gold luxury department store. */
 @theme inline {
   --font-pixel: "Press Start 2P", ui-monospace, monospace;
   --font-body: "VT323", ui-monospace, monospace;
-  --color-store-night: var(--store-night);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-marble: var(--marble);
+  --color-marble-dark: var(--marble-dark);
+  --color-stone: var(--stone);
+  --color-glass: var(--glass);
+  --color-lamp: var(--lamp);
 }
 
 :root {
   --radius: 0rem;
-  --background: oklch(0.2 0.045 160);
-  --foreground: oklch(0.95 0.03 90);
-  --card: oklch(0.26 0.05 160);
-  --card-foreground: oklch(0.95 0.03 90);
-  --primary: oklch(0.82 0.14 88);
-  --primary-foreground: oklch(0.2 0.045 160);
-  --muted: oklch(0.3 0.04 160);
-  --muted-foreground: oklch(0.78 0.04 120);
-  --accent: oklch(0.86 0.1 60);
-  --accent-foreground: oklch(0.2 0.045 160);
-  --border: oklch(0.82 0.14 88);
-  --ring: oklch(0.82 0.14 88);
-  --store-night: oklch(0.14 0.03 250);
+  --background: oklch(0.975 0.018 90);
+  --foreground: oklch(0.32 0.06 160);
+  --card: oklch(0.995 0.008 90);
+  --card-foreground: oklch(0.32 0.06 160);
+  --primary: oklch(0.42 0.08 160);
+  --primary-foreground: oklch(0.96 0.06 92);
+  --muted: oklch(0.94 0.025 90);
+  --muted-foreground: oklch(0.5 0.04 150);
+  --accent: oklch(0.52 0.09 160);
+  --accent-foreground: oklch(0.96 0.06 92);
+  --border: oklch(0.8 0.11 85);
+  --ring: oklch(0.8 0.11 85);
+  --gold: oklch(0.8 0.11 85);
+  --gold-deep: oklch(0.66 0.11 78);
+  --marble: oklch(0.98 0.008 90);
+  --marble-dark: oklch(0.86 0.03 160);
+  --stone: oklch(0.91 0.04 62);
+  --glass: oklch(0.9 0.04 220);
+  --lamp: oklch(0.95 0.1 95);
 }
 
 @utility pixelated {
@@ -184,8 +196,8 @@
 }
 
 @utility pixel-frame {
-  border: 4px solid var(--primary);
-  box-shadow: 6px 6px 0 0 oklch(0.1 0.03 160);
+  border: 4px solid var(--gold);
+  box-shadow: 6px 6px 0 0 oklch(0.88 0.06 85);
 }
 
 @utility pixel-button {
@@ -194,7 +206,8 @@
   padding: 0.9rem 1.2rem;
   background-color: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 4px 4px 0 0 oklch(0.1 0.03 160);
+  border: 4px solid var(--gold);
+  box-shadow: 4px 4px 0 0 var(--gold-deep);
   cursor: pointer;
   &:hover {
     background-color: var(--accent);
@@ -208,9 +221,14 @@
 @utility store-wallpaper {
   background-image: repeating-linear-gradient(
     90deg,
-    oklch(0 0 0 / 0.07) 0 8px,
-    transparent 8px 32px
+    oklch(1 0 0 / 0.4) 0 4px,
+    transparent 4px 28px
   );
+}
+
+@utility marble-floor {
+  background-image: repeating-conic-gradient(var(--marble-dark) 0 25%, var(--marble) 0 50%);
+  background-size: 16px 16px;
 }
 
 @utility item-bob {

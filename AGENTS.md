@@ -32,3 +32,5 @@ use the editor.
 ## Project rules
 - Game rules (question ranges, floors, items, prices) live in `src/lib/game.ts` as pure functions, tested in `src/test/game.test.ts`; components in `src/components/game/` only render. Why: rules stay testable without a browser.
 - Item art is emoji drawn on a small canvas and hard-thresholded (`PixelEmoji`), the shopper is an SVG pixel grid; no image files. Why: keeps the pixel look consistent and adding an item is one line of data.
+- A round's items come from `makeStock(rng)` in `src/lib/game.ts`, created when the round starts and passed down as a `stock` prop; never call it during render. Why: random stock at render breaks server rendering and would reshuffle mid-round.
+- Past rounds are stored in the browser under one localStorage key, read in an effect in `Game.tsx`; shaping and validating them is pure code in `src/lib/game.ts`. Why: no accounts yet, and storage must not be read during server render.

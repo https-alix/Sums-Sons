@@ -7,10 +7,12 @@ export function PixelEmoji({
   emoji,
   size = 48,
   label,
+  hue,
 }: {
   emoji: string;
   size?: number;
   label?: string;
+  hue?: number | undefined;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -37,7 +39,11 @@ export function PixelEmoji({
       role="img"
       aria-label={label ?? emoji}
       className="pixelated shrink-0"
-      style={{ width: size, height: size }}
+      style={{
+        width: size,
+        height: size,
+        ...(hue === undefined ? {} : { filter: `hue-rotate(${hue}deg)` }),
+      }}
     />
   );
 }
